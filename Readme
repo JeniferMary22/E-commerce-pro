@@ -1,0 +1,71 @@
+
+# ShopEase E-Commerce Application
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- Docker
+- Docker Hub
+- Jenkins
+- Kubernetes
+- Git and GitHub
+
+## Features
+
+1. Product listing
+2. Product category filtering
+3. Product search
+4. Add to cart
+5. Remove products
+6. Increase and decrease quantity
+7. Automatic total price calculation
+
+## Docker Build
+
+docker build -t YOUR_DOCKERHUB_USERNAME/ecommerce-app:latest .
+
+## Docker Run
+
+docker run -d -p 8080:80 ecommerce-app:latest
+
+## Kubernetes Namespace
+
+kubectl create namespace devops-demo
+
+## Deploy Application
+
+kubectl apply -f deployment.yaml
+
+kubectl apply -f service.yaml
+
+## Check Pods
+
+kubectl get pods -n devops-demo
+
+## Check Deployment
+
+kubectl get deployments -n devops-demo
+
+## Check Service
+
+kubectl get services -n devops-demo
+
+## Access Website
+
+http://EC2-PUBLIC-IP:30080
+
+## CI/CD Pipeline
+
+1. Push code to GitHub.
+2. Jenkins detects the changes.
+3. Jenkins builds the Docker image.
+4. Jenkins pushes the image to Docker Hub.
+5. Jenkins deploys the application to Kubernetes.
+6. Kubernetes runs two application replicas.
+
+## Note
+
+This is a frontend demo application.
+Real payments and order management require a backend.

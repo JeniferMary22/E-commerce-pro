@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>ShopEase</h2>
+    <nav>
+        <a href="#products">Products</a>
+        <button id="cart-toggle">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to ShopEase</h1>
+    <p>Discover amazing products at great prices!</p>
+    <a href="#products" class="shop-btn">Shop Now</a>
+</section>
+
+<section id="products">
+    <h2>Our Products</h2>
+    <input type="text" id="search-input" placeholder="Search products...">
+
+    <div id="category-filters">
+        <button data-category="All" class="active">All</button>
+        <button data-category="Electronics">Electronics</button>
+        <button data-category="Fashion">Fashion</button>
+        <button data-category="Home">Home</button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<section class="cart-section" id="cart-section">
+    <h2>Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: <span id="cart-total">₹0</span></h3>
+    <button id="checkout-button">Checkout</button>
+</section>
+
+<footer>
+    <p>© 2026 ShopEase E-Commerce. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
