@@ -2,7 +2,7 @@
 const products = [
     {
         id: 1,
-        name: "Headphones",
+        name: "Wireless Headphones",
         category: "Electronics",
         price: 1500,
         image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
@@ -16,7 +16,7 @@ const products = [
     },
     {
         id: 3,
-        name: "Shoes",
+        name: "Running Shoes",
         category: "Fashion",
         price: 1200,
         image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
@@ -41,6 +41,20 @@ const products = [
         category: "Home",
         price: 2200,
         image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500"
+    },
+    {
+        id: 7,
+        name: "Camera",
+        category: "Electronics",
+        price: 4500,
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"
+    },
+    {
+        id: 8,
+        name: "Sunglasses",
+        category: "Fashion",
+        price: 799,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
     }
 ];
 
@@ -50,21 +64,30 @@ let activeCategory = "All";
 const money = price =>
     new Intl.NumberFormat("en-IN", {
         style: "currency",
-        currency: "INR"
+        currency: "INR",
+        maximumFractionDigits: 0
     }).format(price);
 
 function displayProducts() {
-    const search = document.getElementById("search-input")
+
+    const search = document
+        .getElementById("search-input")
         .value.toLowerCase();
 
     const filtered = products.filter(product =>
         (activeCategory === "All" ||
-        product.category === activeCategory) &&
+         product.category === activeCategory) &&
         product.name.toLowerCase().includes(search)
     );
 
-    document.getElementById("product-grid").innerHTML =
-        filtered.map(product => `
+    const grid = document.getElementById("product-grid");
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    grid.innerHTML = filtered.map(product => `
         <div class="product-card">
             <img src="${product.image}" alt="${product.name}">
             <h3>${product.name}</h3>
@@ -74,55 +97,72 @@ function displayProducts() {
             </button>
         </div>
     `).join("");
-
-    if (filtered.length === 0) {
-        document.getElementById("product-grid").textContent =
-            "No products found.";
-    }
 }
 
 function addToCart(id) {
+
     const product = products.find(p => p.id === id);
     const existing = cart.find(item => item.id === id);
 
     if (existing) {
         existing.quantity++;
     } else {
-        cart.push({ ...product, quantity: 1 });
+        cart.push({...product, quantity: 1});
     }
 
     displayCart();
 }
 
 function displayCart() {
+
+    const cartItems = document.getElementById("cart-items");
+
     let total = 0;
     let count = 0;
 
-    document.getElementById("cart-items").innerHTML =
-        cart.map(item => {
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+        cartItems.innerHTML = cart.map(item => {
+
             total += item.price * item.quantity;
             count += item.quantity;
 
             return `
-            <div class="cart-item">
-                <span>${item.name} - ${money(item.price)}</span>
-                <div>
-                    <button onclick="changeQuantity(${item.id}, -1)">-</button>
-                    ${item.quantity}
-                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
-                    <button onclick="removeItem(${item.id})">Remove</button>
+                <div class="cart-item">
+                    <span>
+                        ${item.name} - ${money(item.price)}
+                    </span>
+
+                    <div>
+                        <button onclick="changeQuantity(${item.id}, -1)">−</button>
+
+                        ${item.quantity}
+
+                        <button onclick="changeQuantity(${item.id}, 1)">+</button>
+
+                        <button onclick="removeItem(${item.id})">
+                            Remove
+                        </button>
+                    </div>
                 </div>
-            </div>`;
+            `;
         }).join("");
+    }
 
     document.getElementById("cart-total").textContent =
         money(total);
 
-    document.getElementById("cart-count").textContent = count;
+    document.getElementById("cart-count").textContent =
+        count;
 }
 
 function changeQuantity(id, amount) {
+
     const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
     item.quantity += amount;
 
     if (item.quantity <= 0) {
@@ -133,7 +173,9 @@ function changeQuantity(id, amount) {
 }
 
 function removeItem(id) {
+
     cart = cart.filter(item => item.id !== id);
+
     displayCart();
 }
 
@@ -142,31 +184,34 @@ document.getElementById("search-input")
 
 document.getElementById("category-filters")
     .addEventListener("click", event => {
+
         if (!event.target.dataset.category) return;
 
         activeCategory = event.target.dataset.category;
 
         document.querySelectorAll("#category-filters button")
-            .forEach(button => button.classList.toggle(
-                "active",
-                button === event.target
-            ));
+            .forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button === event.target
+                );
+            });
 
         displayProducts();
     });
 
-document.getElementById("cart-toggle")
-    .addEventListener("click", () => {
-        document.getElementById("cart-section")
-            .scrollIntoView({ behavior: "smooth" });
-    });
-
 document.getElementById("checkout-button")
     .addEventListener("click", () => {
-        alert(cart.length
-            ? "Demo checkout! Connect a payment gateway for real orders."
-            : "Your cart is empty!");
+
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+        } else {
+            alert("Thank you for shopping with ShopEasy!");
+            cart = [];
+            displayCart();
+        }
     });
 
 displayProducts();
 displayCart();
+ 
